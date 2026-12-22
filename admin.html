@@ -11,8 +11,7 @@
   <style>
     :root {
       --bg: #05060b;
-      --panel: rgba(16, 19, 30, 0.82);
-      --panel-solid: #10131e;
+      --panel: rgba(16, 19, 30, 0.85);
       --panel-2: #151a2a;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f8fafc;
@@ -20,7 +19,6 @@
       --neon-purple: #a855f7;
       --neon-cyan: #22d3ee;
       --neon-green: #10b981;
-      --neon-pink: #ec4899;
       --neon-amber: #fbbf24;
       --neon-red: #f43f5e;
     }
@@ -46,7 +44,6 @@
       gap: 14px;
     }
 
-    /* Left Slim Pill Dock */
     .sidebar {
       width: 68px;
       background: var(--panel);
@@ -64,41 +61,18 @@
       flex-shrink: 0;
     }
     .logo-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 42px; height: 42px; border-radius: 14px;
       background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.55);
-      margin-bottom: 18px;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.55); margin-bottom: 18px;
     }
-    .nav-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      align-items: center;
-    }
+    .nav-group { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
     .nav-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 19px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: 0.18s ease;
+      width: 44px; height: 44px; border-radius: 15px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 19px; cursor: pointer;
+      display: grid; place-items: center; transition: 0.18s ease;
     }
-    .nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.06);
-    }
+    .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
     .nav-btn.active {
       color: #fff;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.25));
@@ -106,336 +80,129 @@
       box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
     }
 
-    /* Main Workspace */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    /* Top Pill Bar */
+    .main { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .topbar {
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: 22px; padding: 10px 16px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    .pill-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .pill-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.18s ease;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
-    .pill-tab.active {
-      background: #fff;
-      color: #090b12;
-      border-color: #fff;
-      box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
-    }
+    .pill-tab.active { background: #fff; color: #090b12; border-color: #fff; }
 
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .meta-pill {
+      padding: 7px 12px; border-radius: 999px; background: var(--panel-2);
+      border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--neon-amber);
     }
     .admin-badge {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 4px 12px 4px 5px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 5px;
+      border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border);
     }
     .admin-badge .av {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
       background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
-      color: #04130f;
-      font-weight: 800;
-      font-size: 12px;
-      display: grid;
-      place-items: center;
+      color: #04130f; font-weight: 800; font-size: 12px; display: grid; place-items: center;
     }
     .admin-badge span { font-size: 12.5px; font-weight: 700; }
 
-    /* Neon Buttons */
     .neon-btn {
-      border: 1px solid rgba(34, 211, 238, 0.55);
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--neon-cyan);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
-      transition: 0.16s ease;
+      border: 1px solid rgba(34, 211, 238, 0.55); background: rgba(34, 211, 238, 0.14);
+      color: var(--neon-cyan); padding: 8px 15px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; cursor: pointer; transition: 0.16s ease;
     }
-    .neon-btn:hover {
-      background: var(--neon-cyan);
-      color: #05070e;
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.65);
-    }
-    .neon-btn.purple {
-      border-color: rgba(168, 85, 247, 0.6);
-      background: rgba(168, 85, 247, 0.16);
-      color: #d8b4fe;
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
-    }
-    .neon-btn.purple:hover {
-      background: var(--neon-purple);
-      color: #fff;
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
-    }
-    .neon-btn.green {
-      border-color: rgba(16, 185, 129, 0.6);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
-    }
-    .neon-btn.green:hover {
-      background: var(--neon-green);
-      color: #04130f;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.65);
-    }
-    .neon-btn.danger {
-      border-color: rgba(244, 63, 94, 0.6);
-      background: rgba(244, 63, 94, 0.15);
-      color: #fda4af;
-      box-shadow: 0 0 14px rgba(244, 63, 94, 0.2);
-    }
-    .neon-btn.danger:hover {
-      background: var(--neon-red);
-      color: #fff;
-      box-shadow: 0 0 22px rgba(244, 63, 94, 0.6);
-    }
+    .neon-btn:hover { background: var(--neon-cyan); color: #05070e; }
+    .neon-btn.purple { border-color: rgba(168, 85, 247, 0.6); background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
+    .neon-btn.purple:hover { background: var(--neon-purple); color: #fff; }
+    .neon-btn.green { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .neon-btn.green:hover { background: var(--neon-green); color: #04130f; }
+    .neon-btn.danger { border-color: rgba(244, 63, 94, 0.6); background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+    .neon-btn.danger:hover { background: var(--neon-red); color: #fff; }
 
-    /* Sections */
     .view { display: none; flex-direction: column; gap: 16px; }
     .view.active { display: flex; }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .kpi-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 18px; position: relative; overflow: hidden;
     }
     .kpi-card::after {
-      content: "";
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 0;
-      height: 3px;
-      border-radius: 99px;
-      background: var(--bar-color, var(--neon-cyan));
-      box-shadow: 0 0 12px var(--bar-color, var(--neon-cyan));
+      content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px;
+      border-radius: 99px; background: var(--bar-color, var(--neon-cyan));
     }
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.5px; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
     .kpi-sub { font-size: 11.5px; color: var(--neon-green); font-weight: 600; }
 
-    /* Analytics + Activity Row */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1.75fr 1fr;
-      gap: 14px;
-    }
+    .split-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 14px; }
     .card {
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px;
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
     .card-head h3 { font-size: 15px; font-weight: 800; }
     .card-head span { font-size: 11.5px; color: var(--muted); }
 
     .activity-list { display: flex; flex-direction: column; gap: 10px; }
     .act-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 15px;
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .act-left { display: flex; align-items: center; gap: 10px; }
-    .act-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
+    .act-dot { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 15px; }
     .act-title { font-size: 12.5px; font-weight: 700; }
     .act-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
-    /* Table */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    th {
-      text-align: left;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    td {
-      padding: 12px;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-    .status-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .status-tag.on { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .status-tag.off { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th { text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px; font-size: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+    .status-tag { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .status-tag.on { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .status-tag.off { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
 
-    /* Forms & Switches */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .field label { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%;
-      background: #090c14;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
+    .field input {
+      width: 100%; background: #090c14; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; color: #fff; font-size: 13px; outline: none;
     }
-    .field input:focus { border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
-
     .kill-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.08));
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 20px;
-      padding: 18px 20px;
-      flex-wrap: wrap;
-      gap: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 20px; padding: 18px 20px; flex-wrap: wrap; gap: 12px;
     }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .cat-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .cat-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 
     .toast {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      background: var(--neon-green);
-      color: #04130f;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: none;
-      z-index: 999;
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.5);
+      position: fixed; top: 18px; right: 18px; background: var(--neon-green); color: #04130f;
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800; display: none; z-index: 999;
     }
-
-    @media (max-width: 980px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .split-grid { grid-template-columns: 1fr; }
-      .cat-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      body { flex-direction: column; }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        flex-direction: row;
-        padding: 10px 14px;
-      }
-      .logo-mark { margin-bottom: 0; }
-      .nav-group { flex-direction: row; width: auto; }
-      .form-grid, .cat-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .split-grid { grid-template-columns: 1fr; } .cat-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; flex-direction: row; } .form-grid, .cat-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
   <div class="toast" id="toast">Saved!</div>
 
-  <!-- Slim Pill Dock -->
   <aside class="sidebar">
     <div>
       <div class="logo-mark">CS</div>
       <div class="nav-group">
-        <button class="nav-btn active" onclick="openView('overview', this)" title="Dashboard">📊</button>
-        <button class="nav-btn" onclick="openView('users', this)" title="Users & Bots">👥</button>
-        <button class="nav-btn" onclick="openView('categories', this)" title="Bot Categories">🧩</button>
-        <button class="nav-btn" onclick="openView('control', this)" title="Kill Switch & Updates">🛡️</button>
+        <button class="nav-btn active" onclick="openView('overview')" title="Dashboard">📊</button>
+        <button class="nav-btn" onclick="openView('users')" title="Users & Bots">👥</button>
+        <button class="nav-btn" onclick="openView('categories')" title="Bot Categories">🧩</button>
+        <button class="nav-btn" onclick="openView('control')" title="App Control & Economy">🛡️</button>
       </div>
     </div>
     <button class="nav-btn" onclick="syncFirebase()" title="Sync Live Data">🔄</button>
   </aside>
 
-  <!-- Main Workspace -->
   <main class="main">
     <header class="topbar">
       <div class="pill-tabs">
@@ -445,6 +212,7 @@
         <button class="pill-tab" onclick="openView('control')">App Control</button>
       </div>
       <div class="top-right">
+        <div class="meta-pill" id="headerCostPill">Build Cost: 5 Coins</div>
         <button class="neon-btn green" id="masterQuickBtn" onclick="toggleMasterSwitch()">System: ONLINE</button>
         <div class="admin-badge">
           <div class="av">H</div>
@@ -453,51 +221,25 @@
       </div>
     </header>
 
-    <!-- VIEW 1: OVERVIEW -->
     <section class="view active" id="view-overview">
       <div class="kpi-grid">
-        <div class="kpi-card" style="--bar-color:#22d3ee;">
-          <div class="kpi-label">Total Users</div>
-          <div class="kpi-val" id="statUsers">0</div>
-          <div class="kpi-sub">Live Telegram Users</div>
-        </div>
-        <div class="kpi-card" style="--bar-color:#10b981;">
-          <div class="kpi-label">Active Bots</div>
-          <div class="kpi-val" id="statActive">0</div>
-          <div class="kpi-sub">Currently Running</div>
-        </div>
-        <div class="kpi-card" style="--bar-color:#a855f7;">
-          <div class="kpi-label">APKs Built</div>
-          <div class="kpi-val" id="statBuilds">0</div>
-          <div class="kpi-sub">Cloud Builds</div>
-        </div>
-        <div class="kpi-card" style="--bar-color:#fbbf24;">
-          <div class="kpi-label">APK Categories</div>
-          <div class="kpi-val" id="statCats">0</div>
-          <div class="kpi-sub">Dynamic Workflows</div>
-        </div>
+        <div class="kpi-card" style="--bar-color:#22d3ee;"><div class="kpi-label">Total Users</div><div class="kpi-val" id="statUsers">0</div><div class="kpi-sub">Live Telegram Users</div></div>
+        <div class="kpi-card" style="--bar-color:#10b981;"><div class="kpi-label">Active Bots</div><div class="kpi-val" id="statActive">0</div><div class="kpi-sub">Currently Running</div></div>
+        <div class="kpi-card" style="--bar-color:#a855f7;"><div class="kpi-label">APKs Built</div><div class="kpi-val" id="statBuilds">0</div><div class="kpi-sub">Cloud Builds</div></div>
+        <div class="kpi-card" style="--bar-color:#fbbf24;"><div class="kpi-label">APK Coins Cost</div><div class="kpi-val" id="statCost">5</div><div class="kpi-sub">Per Build (Firebase)</div></div>
       </div>
-
       <div class="split-grid">
         <div class="card">
-          <div class="card-head">
-            <h3>Network & Build Activity</h3>
-            <span>Last 7 Days</span>
-          </div>
+          <div class="card-head"><h3>Network & Build Activity</h3><span>Last 7 Days</span></div>
           <canvas id="activityChart" height="125"></canvas>
         </div>
-
         <div class="card">
-          <div class="card-head">
-            <h3>Recent Activity</h3>
-            <span>Live Feed</span>
-          </div>
+          <div class="card-head"><h3>Recent Activity</h3><span>Live Feed</span></div>
           <div class="activity-list" id="activityFeed"></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: USERS & SINGLE BAN CONTROL -->
     <section class="view" id="view-users">
       <div class="card">
         <div class="card-head">
@@ -506,114 +248,74 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>User</th>
-                <th>Telegram ID</th>
-                <th>Coins</th>
-                <th>Builds</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+            <thead><tr><th>User</th><th>Telegram ID</th><th>Coins</th><th>Builds</th><th>Status</th><th>Action</th></tr></thead>
             <tbody id="userTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: DYNAMIC BOT CATEGORIES & THEMES -->
     <section class="view" id="view-categories">
       <div class="card">
-        <div class="card-head">
-          <h3>➕ Add New APK Category (Update Bot Remotely)</h3>
-          <span>No code edit needed</span>
-        </div>
+        <div class="card-head"><h3>➕ Add New APK Category</h3><span>Synced to Firebase</span></div>
         <div class="form-grid">
-          <div class="field">
-            <label>Category Name</label>
-            <input type="text" id="catName" placeholder="e.g. Special Feature Bot APK" />
-          </div>
-          <div class="field">
-            <label>GitHub Workflow File (.yml)</label>
-            <input type="text" id="catWorkflow" placeholder="e.g. build_special.yml" />
-          </div>
-          <div class="field">
-            <label>Coin Cost per Build</label>
-            <input type="number" id="catCost" value="5" min="1" />
-          </div>
-          <div class="field">
-            <label>Theme Icon / Emoji</label>
-            <input type="text" id="catIcon" value="⚡" />
-          </div>
+          <div class="field"><label>Category Name</label><input type="text" id="catName" placeholder="e.g. Special Feature Bot APK" /></div>
+          <div class="field"><label>GitHub Workflow File (.yml)</label><input type="text" id="catWorkflow" placeholder="e.g. build_special.yml" /></div>
+          <div class="field"><label>Coin Cost per Build</label><input type="number" id="catCost" value="5" min="1" /></div>
+          <div class="field"><label>Theme Icon / Emoji</label><input type="text" id="catIcon" value="⚡" /></div>
         </div>
-        <div style="margin-top:12px;">
-          <button class="neon-btn purple" onclick="addCategory()">+ Add Category to Bot</button>
-        </div>
-
+        <div style="margin-top:12px;"><button class="neon-btn purple" onclick="addCategory()">+ Add Category to Bot</button></div>
         <div class="cat-grid" id="catGrid"></div>
       </div>
     </section>
 
-    <!-- VIEW 4: GLOBAL KILL SWITCH & REMOTE UPDATE -->
     <section class="view" id="view-control">
       <div class="kill-box">
         <div>
-          <h3 style="font-size:16px;">🚨 Global App Kill Switch</h3>
-          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Turn OFF all built APKs at once for maintenance, or turn them back ON.</p>
+          <h3 style="font-size:16px;">🛡️ Bot System Status (Manual GitHub Kill Switch)</h3>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">GitHub app_status.json is managed manually. This toggles Firebase system status only.</p>
         </div>
-        <button class="neon-btn danger" id="killSwitchBtn" onclick="toggleMasterSwitch()">Turn ALL Apps OFF</button>
+        <button class="neon-btn danger" id="killSwitchBtn" onclick="toggleMasterSwitch()">Turn System OFF</button>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <h3>📲 Remote App Update Alert</h3>
-          <span>Push to all APKs</span>
-        </div>
+        <div class="card-head"><h3>🪙 Coin & Cost per Build Economy</h3><span>Live Firebase Sync</span></div>
         <div class="form-grid">
-          <div class="field">
-            <label>Latest App Version</label>
-            <input type="text" id="updVersion" placeholder="e.g. 2.0" value="1.0" />
-          </div>
-          <div class="field">
-            <label>Update Download URL</label>
-            <input type="text" id="updUrl" placeholder="https://t.me/codervirude" value="https://t.me/codervirude" />
-          </div>
+          <div class="field"><label>Cost per Build (Coins)</label><input type="number" id="ecoBuildCost" value="5" min="1" /></div>
+          <div class="field"><label>Ad Reward (Coins)</label><input type="number" id="ecoAdReward" value="1" min="0" /></div>
+          <div class="field"><label>Referral Bonus (Coins)</label><input type="number" id="ecoRefBonus" value="2" min="0" /></div>
+          <div class="field"><label>Daily Ad Limit</label><input type="number" id="ecoAdLimit" value="15" min="1" /></div>
         </div>
-        <div class="field" style="margin-top:12px;">
-          <label>Maintenance / Update Message</label>
-          <input type="text" id="updMsg" placeholder="New update available! Please update now." value="App is under maintenance. Check @codervirude" />
+        <div style="margin-top:12px;">
+          <button class="neon-btn green" onclick="saveEconomyConfig()">Save Cost & Coin Rules</button>
         </div>
-        <div style="margin-top:14px;">
-          <button class="neon-btn" onclick="saveRemoteConfig()">Save & Broadcast Config</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📲 Remote App Update Alert</h3><span>Push to Firebase</span></div>
+        <div class="form-grid">
+          <div class="field"><label>Latest App Version</label><input type="text" id="updVersion" value="1.0" /></div>
+          <div class="field"><label>Update Download URL</label><input type="text" id="updUrl" value="https://t.me/codervirude" /></div>
         </div>
+        <div class="field" style="margin-top:12px;"><label>Maintenance / Update Message</label><input type="text" id="updMsg" value="System Maintenance" /></div>
+        <div style="margin-top:14px;"><button class="neon-btn" onclick="saveRemoteConfig()">Save & Broadcast Config</button></div>
       </div>
     </section>
   </main>
 
   <script>
     const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
-    const DEFAULT_BUILD_COST = 5;
 
     let state = {
       masterEnabled: true,
-      update: { version: "1.0", url: "https://t.me/codervirude", message: "App is under maintenance." },
-      users: [
-        { id: "8975014624", name: "Hossain Ahmed", coins: 12, builds: 4, banned: false },
-        { id: "6234109821", name: "Rakib Hasan", coins: 3, builds: 2, banned: false },
-        { id: "5123984410", name: "Samiul Islam", coins: 0, builds: 1, banned: true },
-        { id: "7450012399", name: "Tanvir Studio", coins: 7, builds: 5, banned: false }
-      ],
+      economy: { build_cost: 5, ad_reward: 1, referral_bonus: 2, daily_ad_limit: 15 },
+      update: { version: "1.0", url: "https://t.me/codervirude", message: "System Maintenance" },
+      users: [],
       categories: [
-        { id: "cat_utility", name: "Utility & Islamic (16 Themes)", workflow: "build_apk.yml", cost: DEFAULT_BUILD_COST, icon: "🌙" },
-        { id: "cat_special", name: "Special Feature Bot APK", workflow: "build_special.yml", cost: DEFAULT_BUILD_COST, icon: "⚡" }
+        { id: "cat_utility", name: "Utility & Islamic (16 Themes)", workflow: "build_apk.yml", cost: 5, icon: "🌙" },
+        { id: "cat_special", name: "Special Feature Bot APK", workflow: "build_special.yml", cost: 5, icon: "⚡" }
       ],
-      activity: [
-        { icon: "🚀", color: "rgba(168,85,247,0.22)", title: "New APK built by Hossain", sub: "Nur-e-Hidayat • 2m ago" },
-        { icon: "👤", color: "rgba(34,211,238,0.22)", title: "Rakib Hasan joined bot", sub: "ID: 6234109821 • 14m ago" },
-        { icon: "🛡️", color: "rgba(244,63,94,0.22)", title: "User banned remotely", sub: "ID: 5123984410 • 1h ago" },
-        { icon: "🪙", color: "rgba(16,185,129,0.22)", title: "Adsgram reward claimed", sub: "+1 Coin • 2h ago" }
-      ]
+      activity: []
     };
 
     function toast(msg, err = false) {
@@ -622,10 +324,10 @@
       el.style.background = err ? "#f43f5e" : "#10b981";
       el.style.color = err ? "#fff" : "#04130f";
       el.style.display = "block";
-      setTimeout(() => el.style.display = "none", 2400);
+      setTimeout(() => el.style.display = "none", 2600);
     }
 
-    function openView(id, sideBtn) {
+    function openView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + id).classList.add("active");
       const order = ["overview", "users", "categories", "control"];
@@ -634,30 +336,36 @@
       document.querySelectorAll(".sidebar .nav-group .nav-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
     }
 
+    function pushActivity(icon, color, title, sub) {
+      state.activity = [{ icon, color, title, sub }, ...(state.activity || [])].slice(0, 8);
+    }
+
     function renderAll() {
+      const cost = Number(state.economy?.build_cost ?? 5);
       document.getElementById("statUsers").textContent = state.users.length;
       document.getElementById("statActive").textContent = state.users.filter(u => !u.banned).length;
       document.getElementById("statBuilds").textContent = state.users.reduce((s, u) => s + (u.builds || 0), 0);
-      document.getElementById("statCats").textContent = state.categories.length;
+      document.getElementById("statCost").textContent = cost;
+      document.getElementById("headerCostPill").textContent = `Build Cost: ${cost} Coins`;
 
       const mBtn = document.getElementById("masterQuickBtn");
       const kBtn = document.getElementById("killSwitchBtn");
       if (state.masterEnabled) {
         mBtn.textContent = "System: ONLINE";
         mBtn.className = "neon-btn green";
-        kBtn.textContent = "Turn ALL Apps OFF";
+        kBtn.textContent = "Turn System OFF";
         kBtn.className = "neon-btn danger";
       } else {
         mBtn.textContent = "System: OFFLINE";
         mBtn.className = "neon-btn danger";
-        kBtn.textContent = "Turn ALL Apps ON";
+        kBtn.textContent = "Turn System ON";
         kBtn.className = "neon-btn green";
       }
 
       const feed = document.getElementById("activityFeed");
-      feed.innerHTML = state.activity.map(a =>
-        `<div class="act-item"><div class="act-left"><div class="act-dot" style="background:${a.color};">${a.icon}</div><div><div class="act-title">${a.title}</div><div class="act-sub">${a.sub}</div></div></div></div>`
-      ).join("");
+      feed.innerHTML = (state.activity || []).slice(0, 6).map(a =>
+        `<div class="act-item"><div class="act-left"><div class="act-dot" style="background:${a.color || 'rgba(168,85,247,0.2)'};">${a.icon || '⚡'}</div><div><div class="act-title">${a.title}</div><div class="act-sub">${a.sub || ''}</div></div></div></div>`
+      ).join("") || `<div class="act-item"><div class="act-sub">No recent activity yet.</div></div>`;
 
       renderUsers();
       renderCategories();
@@ -670,12 +378,15 @@
         .filter(u => String(u.name || "").toLowerCase().includes(q) || String(u.id || "").includes(q))
         .map(u => `
           <tr>
-            <td><strong>${u.name}</strong></td>
+            <td><strong>${u.name || "Builder"}</strong></td>
             <td style="color:var(--muted);">${u.id}</td>
             <td style="color:var(--neon-amber);font-weight:700;">${u.coins ?? 0}</td>
             <td>${u.builds ?? 0}</td>
             <td><span class="status-tag ${u.banned ? 'off' : 'on'}">${u.banned ? 'BANNED' : 'ACTIVE'}</span></td>
-            <td><button class="neon-btn ${u.banned ? 'green' : 'danger'}" onclick="toggleBan('${u.id}')">${u.banned ? 'Unban' : 'Turn OFF'}</button></td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="neon-btn purple" onclick="editUserCoins('${u.id}')">Set Coins</button>
+              <button class="neon-btn ${u.banned ? 'green' : 'danger'}" onclick="toggleBan('${u.id}')">${u.banned ? 'Unban' : 'Turn OFF'}</button>
+            </td>
           </tr>
         `).join("");
     }
@@ -695,117 +406,176 @@
       `).join("");
     }
 
-    function toggleBan(id) {
+    async function editUserCoins(id) {
+      const u = state.users.find(x => String(x.id) === String(id));
+      if (!u) return;
+      const val = prompt(`Set coins for ${u.name} (${u.id}):`, String(u.coins ?? 0));
+      if (val === null) return;
+      const coins = Math.max(0, parseInt(val, 10) || 0);
+      u.coins = coins;
+      pushActivity("🪙", "rgba(251,191,36,0.2)", `${u.name} coins set to ${coins}`, `ID: ${u.id}`);
+      renderAll();
+      await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(u.id)}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ coins })
+      });
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity: state.activity })
+      });
+      toast("User coins updated!");
+    }
+
+    async function toggleBan(id) {
       const u = state.users.find(x => String(x.id) === String(id));
       if (!u) return;
       u.banned = !u.banned;
+      pushActivity("🛡️", "rgba(244,63,94,0.2)", `${u.name} ${u.banned ? "banned" : "restored"}`, `ID: ${u.id}`);
+      renderAll();
+      await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(u.id)}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ banned: u.banned })
+      });
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activity: state.activity })
+      });
       toast(u.banned ? `${u.name} turned OFF!` : `${u.name} restored!`, u.banned);
-      renderAll();
-      pushFirebase();
     }
 
-    function toggleMasterSwitch() {
+    async function toggleMasterSwitch() {
       state.masterEnabled = !state.masterEnabled;
-      toast(state.masterEnabled ? "All Apps turned ON!" : "All Apps turned OFF!", !state.masterEnabled);
+      pushActivity("🚨", "rgba(168,85,247,0.2)", `System set to ${state.masterEnabled ? "ONLINE" : "OFFLINE"}`, "Firebase synced");
       renderAll();
-      pushFirebase();
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ masterEnabled: state.masterEnabled, activity: state.activity })
+      });
+      toast(state.masterEnabled ? "System ONLINE!" : "System OFFLINE!", !state.masterEnabled);
     }
 
-    function addCategory() {
+    async function saveEconomyConfig() {
+      state.economy = {
+        build_cost: Math.max(1, parseInt(document.getElementById("ecoBuildCost").value || "5", 10)),
+        ad_reward: Math.max(0, parseInt(document.getElementById("ecoAdReward").value || "1", 10)),
+        referral_bonus: Math.max(0, parseInt(document.getElementById("ecoRefBonus").value || "2", 10)),
+        daily_ad_limit: Math.max(1, parseInt(document.getElementById("ecoAdLimit").value || "15", 10))
+      };
+      pushActivity("⚙️", "rgba(34,211,238,0.2)", `Build cost set to ${state.economy.build_cost} Coins`, `Ad: +${state.economy.ad_reward} • Ref: +${state.economy.referral_bonus}`);
+      renderAll();
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ economy: state.economy, activity: state.activity })
+      });
+      toast("Economy & Cost per Build saved!");
+    }
+
+    async function addCategory() {
       const name = document.getElementById("catName").value.trim();
       const workflow = document.getElementById("catWorkflow").value.trim();
-      const cost = parseInt(document.getElementById("catCost").value || String(DEFAULT_BUILD_COST), 10);
+      const cost = Math.max(1, parseInt(document.getElementById("catCost").value || "5", 10));
       const icon = document.getElementById("catIcon").value.trim() || "⚡";
       if (!name || !workflow) return toast("Enter name and workflow file!", true);
 
       state.categories.push({ id: "cat_" + Date.now(), name, workflow, cost, icon });
       document.getElementById("catName").value = "";
       document.getElementById("catWorkflow").value = "";
-      toast("New category added to Bot!");
+      pushActivity("🧩", "rgba(16,185,129,0.2)", `Added category: ${name}`, `Cost: ${cost} Coins`);
       renderAll();
-      pushFirebase();
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ categories: state.categories, activity: state.activity })
+      });
+      toast("New category added!");
     }
 
-    function removeCategory(idx) {
+    async function removeCategory(idx) {
+      const removed = state.categories[idx];
       state.categories.splice(idx, 1);
-      toast("Category removed", true);
+      if (removed) pushActivity("🗑️", "rgba(244,63,94,0.2)", `Removed category: ${removed.name}`, "Firebase synced");
       renderAll();
-      pushFirebase();
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ categories: state.categories, activity: state.activity })
+      });
+      toast("Category removed", true);
     }
 
-    function saveRemoteConfig() {
-      state.update.version = document.getElementById("updVersion").value.trim();
-      state.update.url = document.getElementById("updUrl").value.trim();
-      state.update.message = document.getElementById("updMsg").value.trim();
+    async function saveRemoteConfig() {
+      state.update = {
+        version: document.getElementById("updVersion").value.trim(),
+        url: document.getElementById("updUrl").value.trim(),
+        message: document.getElementById("updMsg").value.trim()
+      };
+      pushActivity("📲", "rgba(168,85,247,0.2)", `Update alert v${state.update.version}`, state.update.message);
+      renderAll();
+      await fetch(`${FIREBASE_DB_URL}/studio_config.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ update: state.update, activity: state.activity })
+      });
       toast("Update config saved & synced!");
-      pushFirebase();
-    }
-
-    async function pushFirebase() {
-      if (!FIREBASE_DB_URL) return;
-      try {
-        await fetch(FIREBASE_DB_URL + "/studio_config.json", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        });
-      } catch (e) {}
     }
 
     async function syncFirebase() {
-      if (!FIREBASE_DB_URL) return toast("Demo Mode active (add Firebase URL)");
       try {
-        const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
-        const data = await res.json();
-        if (data) {
-          state = {
-            ...state,
-            ...data,
-            users: (data.users || state.users || []).map(u => ({
-              ...u,
-              coins: u.coins ?? 0,
-              builds: u.builds ?? 0,
-              banned: !!u.banned
-            })),
-            categories: data.categories || state.categories || [],
-            activity: data.activity || state.activity || [],
-            update: { ...state.update, ...(data.update || {}) },
-            masterEnabled: data.masterEnabled !== undefined ? data.masterEnabled : state.masterEnabled
-          };
-          renderAll();
-          toast("Synced with Firebase!");
+        const [cfgRes, usersRes] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/studio_config.json`),
+          fetch(`${FIREBASE_DB_URL}/users.json`)
+        ]);
+        const cfg = await cfgRes.json();
+        const usersObj = await usersRes.json();
+
+        if (cfg && typeof cfg === "object") {
+          state.masterEnabled = cfg.masterEnabled !== undefined ? !!cfg.masterEnabled : true;
+          state.economy = { ...state.economy, ...(cfg.economy || {}) };
+          state.update = { ...state.update, ...(cfg.update || {}) };
+          if (Array.isArray(cfg.categories)) state.categories = cfg.categories;
+          if (Array.isArray(cfg.activity)) state.activity = cfg.activity;
         }
+
+        if (usersObj && typeof usersObj === "object") {
+          const list = Array.isArray(usersObj) ? usersObj : Object.entries(usersObj).map(([k, v]) => ({ id: k, ...(v || {}) }));
+          state.users = list.filter(Boolean).map(u => ({
+            id: String(u.id),
+            name: u.name || "Builder",
+            coins: Number(u.coins || 0),
+            builds: Number(u.builds || 0),
+            banned: !!u.banned
+          }));
+        }
+
+        document.getElementById("ecoBuildCost").value = state.economy.build_cost ?? 5;
+        document.getElementById("ecoAdReward").value = state.economy.ad_reward ?? 1;
+        document.getElementById("ecoRefBonus").value = state.economy.referral_bonus ?? 2;
+        document.getElementById("ecoAdLimit").value = state.economy.daily_ad_limit ?? 15;
+        document.getElementById("updVersion").value = state.update.version || "1.0";
+        document.getElementById("updUrl").value = state.update.url || "https://t.me/codervirude";
+        document.getElementById("updMsg").value = state.update.message || "";
+        renderAll();
+        toast("Synced with Firebase!");
       } catch (e) {
         console.error(e);
         toast("Sync failed", true);
       }
     }
 
-    // Neon Line Chart
     const ctx = document.getElementById("activityChart").getContext("2d");
     new Chart(ctx, {
       type: "line",
       data: {
         labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         datasets: [
-          {
-            label: "APK Builds",
-            data: [12, 19, 15, 29, 24, 38, 34],
-            borderColor: "#a855f7",
-            backgroundColor: "rgba(168, 85, 247, 0.14)",
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.42
-          },
-          {
-            label: "Active Users",
-            data: [22, 28, 25, 34, 42, 48, 55],
-            borderColor: "#22d3ee",
-            borderDash: [5, 5],
-            borderWidth: 2,
-            fill: false,
-            tension: 0.42
-          }
+          { label: "APK Builds", data: [12, 19, 15, 29, 24, 38, 34], borderColor: "#a855f7", backgroundColor: "rgba(168, 85, 247, 0.14)", borderWidth: 2.5, fill: true, tension: 0.42 },
+          { label: "Active Users", data: [22, 28, 25, 34, 42, 48, 55], borderColor: "#22d3ee", borderDash: [5, 5], borderWidth: 2, fill: false, tension: 0.42 }
         ]
       },
       options: {
