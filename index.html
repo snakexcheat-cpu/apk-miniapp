@@ -61,7 +61,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -119,7 +118,6 @@
       50% { transform: scale(1.4); opacity: 0.6; }
     }
 
-    /* Premium Virtual Wallet Card */
     .wallet-card {
       position: relative;
       border-radius: 24px;
@@ -192,7 +190,6 @@
       color: rgba(255, 255, 255, 0.78);
     }
 
-    /* Quick Actions */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -224,7 +221,6 @@
     }
     .qa-btn span { font-size: 11px; font-weight: 600; color: #e2e8f0; }
 
-    /* Highlight Banner */
     .ad-hero {
       background: linear-gradient(120deg, #4f46e5 0%, #9333ea 55%, #db2777 100%);
       border-radius: 20px;
@@ -253,7 +249,6 @@
     }
     .ad-hero .hero-emoji { font-size: 42px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3)); }
 
-    /* Section Header */
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -270,7 +265,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Glass Cards */
     .glass-card {
       background: var(--surface);
       backdrop-filter: blur(14px);
@@ -312,7 +306,6 @@
     .action-btn.gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
     .action-btn.green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); box-shadow: none; }
 
-    /* Theme Grid */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -359,7 +352,6 @@
     .theme-card .t-icon { font-size: 26px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
     .theme-card .t-name { font-size: 12.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
 
-    /* Forms */
     .form-box {
       background: var(--surface);
       backdrop-filter: blur(16px);
@@ -409,7 +401,6 @@
     }
     .primary-cta:active { transform: scale(0.97); }
 
-    /* Daily Grid */
     .daily-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -432,7 +423,6 @@
     .day-box .d-ico { font-size: 20px; margin: 5px 0; }
     .day-box .d-val { font-size: 11.5px; font-weight: 800; }
 
-    /* Profile Header */
     .profile-hero {
       text-align: center;
       padding: 20px 10px 16px;
@@ -456,7 +446,6 @@
     .profile-hero h3 { font-size: 18px; font-weight: 800; }
     .profile-hero p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Floating Bottom Dock */
     .bottom-nav {
       position: fixed;
       left: 14px;
@@ -495,7 +484,6 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -530,14 +518,14 @@
       </div>
       <button class="status-pill" onclick="watchRewardedAd()">
         <span class="pulse-dot"></span>
-        <span>+1 FREE</span>
+        <span id="topFreeBadge">+1 FREE</span>
       </button>
     </div>
 
     <div class="wallet-card">
       <div class="wc-top">
         <span class="wc-label">Available Balance</span>
-        <span class="wc-badge">⚡ 5 Coins = 1 APK</span>
+        <span class="wc-badge" id="walletCostBadge">⚡ 5 Coins = 1 APK</span>
       </div>
       <div class="wc-balance">
         <span class="num" id="coinBalance">0</span>
@@ -571,7 +559,7 @@
     <div class="ad-hero" onclick="watchRewardedAd()">
       <div>
         <h3>Instant Coin Reward!<br>Watch 1 Short Video</h3>
-        <p>Complete the video to unlock +1 Coin instantly</p>
+        <p id="heroAdDesc">Complete the video to unlock +1 Coin instantly</p>
         <span class="go-tag">TAP TO WATCH ›</span>
       </div>
       <div class="hero-emoji">🎁</div>
@@ -587,7 +575,7 @@
         <div class="gc-icon" style="background: rgba(99,102,241,0.18);">🪙</div>
         <div>
           <div class="gc-title">Watch Rewarded Ad</div>
-          <div class="gc-sub">Earn +1 Coin per full view</div>
+          <div class="gc-sub" id="quickAdSub">Earn +1 Coin per full view</div>
         </div>
       </div>
       <button class="action-btn" onclick="watchRewardedAd()">WATCH</button>
@@ -609,7 +597,7 @@
         <div class="gc-icon" style="background: rgba(245,158,11,0.18);">👥</div>
         <div>
           <div class="gc-title">Invite Friends</div>
-          <div class="gc-sub">Earn +2 Coins for every invite</div>
+          <div class="gc-sub" id="quickRefSub">Earn +2 Coins for every invite</div>
         </div>
       </div>
       <button class="action-btn gold" onclick="shareInvite()">INVITE</button>
@@ -626,7 +614,7 @@
 
     <div class="sec-head">
       <h2>⚙️ App Configuration</h2>
-      <span>Cost: 5 Coins</span>
+      <span id="buildCostTag">Cost: 5 Coins</span>
     </div>
     <div class="form-box">
       <div class="field">
@@ -641,7 +629,7 @@
         <label>Target Chat ID</label>
         <input type="text" id="targetChatId" placeholder="e.g. 8975014624" />
       </div>
-      <button class="primary-cta" onclick="submitBuild()">🚀 Start Cloud Build (5 Coins)</button>
+      <button class="primary-cta" id="buildSubmitBtn" onclick="submitBuild()">🚀 Start Cloud Build (5 Coins)</button>
     </div>
   </div>
 
@@ -674,7 +662,7 @@
           <div class="d-val">+3</div>
         </div>
       </div>
-      <button class="primary-cta" onclick="watchRewardedAd()">📺 Watch Ad & Claim +1 Coin</button>
+      <button class="primary-cta" id="earnAdBtn" onclick="watchRewardedAd()">📺 Watch Ad & Claim +1 Coin</button>
     </div>
 
     <div class="sec-head">
@@ -687,7 +675,7 @@
         <div class="gc-icon" style="background: rgba(59,130,246,0.18);">📺</div>
         <div>
           <div class="gc-title">Sponsor Video</div>
-          <div class="gc-sub">+1 Coin • Instant credit</div>
+          <div class="gc-sub" id="missionAdSub">+1 Coin • Instant credit</div>
         </div>
       </div>
       <button class="action-btn" onclick="watchRewardedAd()">START</button>
@@ -709,7 +697,7 @@
         <div class="gc-icon" style="background: rgba(236,72,153,0.18);">👥</div>
         <div>
           <div class="gc-title">Refer a Friend</div>
-          <div class="gc-sub">+2 Coins per friend</div>
+          <div class="gc-sub" id="missionRefSub">+2 Coins per friend</div>
         </div>
       </div>
       <button class="action-btn gold" onclick="shareInvite()">INVITE</button>
@@ -728,6 +716,10 @@
       <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
         <div class="gc-sub">Coin Balance</div>
         <div class="gc-title" style="color: var(--gold); font-size: 16px;"><span id="profCoins">0</span> Coins</div>
+      </div>
+      <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
+        <div class="gc-sub">APKs Built</div>
+        <div class="gc-title" style="color: #38bdf8;"><span id="profBuilds">0</span></div>
       </div>
       <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
         <div class="gc-sub">Cloud Engine</div>
@@ -760,13 +752,16 @@
 
     const ADSGRAM_BLOCK_ID = "67120";
     const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
-    const BUILD_COST = 5;
 
+    let buildCost = 5;
+    let adReward = 1;
+    let referralBonus = 2;
+    let buildsCount = 0;
     let AdController = null;
 
-    const user = tg.initDataUnsafe?.user;
-    const firstName = user?.first_name || "Builder";
-    const userId = user?.id || "N/A";
+    const tgUser = tg.initDataUnsafe?.user;
+    const firstName = tgUser?.first_name || "Builder";
+    const userId = tgUser?.id ? String(tgUser.id) : "N/A";
     const initial = firstName.charAt(0).toUpperCase();
 
     document.getElementById("userName").textContent = firstName;
@@ -782,37 +777,92 @@
     function updateCoinUI() {
       document.getElementById("coinBalance").textContent = coins;
       document.getElementById("profCoins").textContent = coins;
+      document.getElementById("profBuilds").textContent = buildsCount;
+    }
+
+    function updateEconomyUI() {
+      document.getElementById("topFreeBadge").textContent = `+${adReward} FREE`;
+      document.getElementById("walletCostBadge").textContent = `⚡ ${buildCost} Coins = 1 APK`;
+      document.getElementById("heroAdDesc").textContent = `Complete the video to unlock +${adReward} Coin instantly`;
+      document.getElementById("quickAdSub").textContent = `Earn +${adReward} Coin per full view`;
+      document.getElementById("quickRefSub").textContent = `Earn +${referralBonus} Coins for every invite`;
+      document.getElementById("buildCostTag").textContent = `Cost: ${buildCost} Coins`;
+      document.getElementById("buildSubmitBtn").textContent = `🚀 Start Cloud Build (${buildCost} Coins)`;
+      document.getElementById("earnAdBtn").textContent = `📺 Watch Ad & Claim +${adReward} Coin`;
+      document.getElementById("missionAdSub").textContent = `+${adReward} Coin • Instant credit`;
+      document.getElementById("missionRefSub").textContent = `+${referralBonus} Coins per friend`;
+    }
+
+    function showBlockedScreen(title, message, color = "#fff") {
+      document.body.innerHTML =
+        "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
+        `<div><h2 style='font-size:22px;margin-bottom:8px;color:${color};'>${title}</h2>` +
+        `<p style='color:#94a3b8;font-size:14px;'>${message}</p></div></div>`;
     }
 
     async function loadLiveStudioConfig() {
       try {
-        const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
-        const cfg = await res.json();
-        if (!cfg) return;
+        const cfgRes = await fetch(`${FIREBASE_DB_URL}/studio_config.json`);
+        const cfg = (await cfgRes.json()) || {};
 
-        // 1. Global Kill Switch check
         if (cfg.masterEnabled === false) {
-          document.body.innerHTML =
-            "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
-            "<div><h2 style='font-size:22px;margin-bottom:8px;'>🛠️ Maintenance Mode</h2>" +
-            "<p style='color:#94a3b8;font-size:14px;'>" + (cfg.update?.message || "App is temporarily turned off by Admin.") + "</p></div></div>";
+          showBlockedScreen("🛠️ Maintenance Mode", cfg.update?.message || "App is temporarily turned off by Admin.");
           return;
         }
 
-        // 2. Single User Ban check
-        const u = (cfg.users || []).find(x => String(x.id) === String(userId));
-        if (u && u.banned) {
-          document.body.innerHTML =
-            "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
-            "<div><h2 style='font-size:22px;margin-bottom:8px;color:#f43f5e;'>🚫 Access Restricted</h2>" +
-            "<p style='color:#94a3b8;font-size:14px;'>Your account has been disabled by Admin.</p></div></div>";
-          return;
+        if (cfg.economy && typeof cfg.economy === "object") {
+          buildCost = Math.max(1, Number(cfg.economy.build_cost ?? 5));
+          adReward = Math.max(0, Number(cfg.economy.ad_reward ?? 1));
+          referralBonus = Math.max(0, Number(cfg.economy.referral_bonus ?? 2));
+          updateEconomyUI();
         }
 
-        // 3. Live Coin sync from Firebase
-        if (u && u.coins !== undefined) {
-          coins = parseInt(u.coins || 0, 10);
+        if (userId === "N/A") return;
+
+        // 1. Primary path: /users/{uid}
+        const userRes = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`);
+        let userData = await userRes.json();
+
+        if (userData && typeof userData === "object") {
+          if (userData.banned) {
+            showBlockedScreen("🚫 Access Restricted", "Your account has been disabled by Admin.", "#f43f5e");
+            return;
+          }
+          coins = Number(userData.coins ?? coins ?? 0);
+          buildsCount = Number(userData.builds ?? 0);
           updateCoinUI();
+          return;
+        }
+
+        // 2. Legacy fallback from studio_config.users
+        const usersNode = cfg.users;
+        let legacy = null;
+        if (Array.isArray(usersNode)) {
+          legacy = usersNode.find(x => x && String(x.id) === userId);
+        } else if (usersNode && typeof usersNode === "object") {
+          legacy = usersNode[userId] || Object.values(usersNode).find(x => x && String(x.id) === userId);
+        }
+
+        if (legacy) {
+          if (legacy.banned) {
+            showBlockedScreen("🚫 Access Restricted", "Your account has been disabled by Admin.", "#f43f5e");
+            return;
+          }
+          coins = Number(legacy.coins ?? coins ?? 0);
+          buildsCount = Number(legacy.builds ?? 0);
+          updateCoinUI();
+
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: userId,
+              name: legacy.name || firstName,
+              coins,
+              builds: buildsCount,
+              banned: false
+            })
+          });
         }
       } catch (e) {
         console.log("Firebase check skipped:", e);
@@ -820,30 +870,16 @@
     }
 
     async function saveCoinsToFirebase(newCoins) {
-      if (!userId || userId === "N/A") return;
+      if (userId === "N/A") return;
       try {
-        const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
-        const cfg = (await res.json()) || {};
-        const users = Array.isArray(cfg.users) ? cfg.users : [];
-        const idx = users.findIndex(x => String(x.id) === String(userId));
-
-        if (idx !== -1) {
-          users[idx].coins = newCoins;
-        } else {
-          users.push({
-            id: String(userId),
-            name: firstName,
-            coins: newCoins,
-            builds: 0,
-            banned: false
-          });
-        }
-
-        cfg.users = users;
-        await fetch(FIREBASE_DB_URL + "/studio_config.json", {
-          method: "PUT",
+        await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`, {
+          method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(cfg)
+          body: JSON.stringify({
+            id: userId,
+            name: firstName,
+            coins: newCoins
+          })
         });
       } catch (e) {
         console.log("Firebase coin save failed:", e);
@@ -851,6 +887,7 @@
     }
 
     updateCoinUI();
+    updateEconomyUI();
     loadLiveStudioConfig();
 
     function showToast(msg, isErr = false) {
@@ -896,7 +933,7 @@
       const card = document.createElement("div");
       card.className = "theme-card" + (i === 0 ? " selected" : "");
       card.style.background = t.bg;
-      card.innerHTML = "<div class=\"t-icon\">" + t.icon + "</div><div class=\"t-name\">" + (i + 1) + ". " + t.name + "</div>";
+      card.innerHTML = `<div class="t-icon">${t.icon}</div><div class="t-name">${i + 1}. ${t.name}</div>`;
       card.onclick = () => {
         document.querySelectorAll(".theme-card").forEach(c => c.classList.remove("selected"));
         card.classList.add("selected");
@@ -915,10 +952,10 @@
       }
       AdController.show()
         .then(async () => {
-          coins += 1;
+          coins += adReward;
           updateCoinUI();
           await saveCoinsToFirebase(coins);
-          showToast("✅ +1 Coin added & saved!");
+          showToast(`✅ +${adReward} Coin added & saved!`);
         })
         .catch(() => {
           showToast("❌ Please watch the full ad to earn coins!", true);
@@ -930,9 +967,9 @@
     }
 
     function shareInvite() {
-      const refLink = "https://t.me/" + botUsername + "?start=ref_" + userId;
+      const refLink = `https://t.me/${botUsername}?start=ref_${userId}`;
       const text = encodeURIComponent("Build Cloud APKs for free with this bot!");
-      tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + text);
+      tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${text}`);
     }
 
     function submitBuild() {
@@ -940,8 +977,8 @@
       const targetToken = document.getElementById("targetToken").value.trim();
       const targetChatId = document.getElementById("targetChatId").value.trim();
 
-      if (coins < BUILD_COST) {
-        showToast("❌ Insufficient coins! Need " + BUILD_COST + " Coins to build.", true);
+      if (coins < buildCost) {
+        showToast(`❌ Insufficient coins! Need ${buildCost} Coins to build.`, true);
         switchTab("earn");
         return;
       }
