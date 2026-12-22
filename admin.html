@@ -758,8 +758,27 @@
       try {
         const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
         const data = await res.json();
-        if (data) { state = data; renderAll(); toast("Synced with Firebase!"); }
-      } catch (e) { toast("Sync failed", true); }
+        if (data) {
+          state = {
+            ...state,
+            ...data,
+            users: (data.users || state.users || []).map(u => ({
+              ...u,
+              coins: u.coins ?? 0,
+              builds: u.builds ?? 0,
+              banned: !!u.banned
+            })),
+            categories: data.categories || state.categories || [],
+            update: { ...state.update, ...(data.update || {}) },
+            masterEnabled: data.masterEnabled !== undefined ? data.masterEnabled : state.masterEnabled
+          };
+          renderAll();
+          toast("Synced with Firebase!");
+        }
+      } catch (e) {
+        console.error(e);
+        toast("Sync failed", true);
+      }
     }
 
     // Neon Line Chart
