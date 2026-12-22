@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Studio • Neon Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #05060b;
+      --panel: rgba(16, 19, 30, 0.82);
+      --panel-solid: #10131e;
+      --panel-2: #151a2a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #8b95a7;
+      --neon-purple: #a855f7;
+      --neon-cyan: #22d3ee;
+      --neon-green: #10b981;
+      --neon-pink: #ec4899;
+      --neon-amber: #fbbf24;
+      --neon-red: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(168, 85, 247, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(34, 211, 238, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      padding: 14px;
+      gap: 14px;
+    }
+
+    /* Left Slim Pill Dock (2nd & 3rd Image Style) */
+    .sidebar {
+      width: 68px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 14px;
+      height: calc(100vh - 28px);
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.55);
+      margin-bottom: 18px;
+    }
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+    }
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.18s ease;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.25));
+      border-color: rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Top Pill Bar */
+    .topbar {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .pill-tab.active {
+      background: #fff;
+      color: #090b12;
+      border-color: #fff;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 12px 4px 5px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .admin-badge .av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      color: #04130f;
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+    }
+    .admin-badge span { font-size: 12.5px; font-weight: 700; }
+
+    /* Neon Buttons */
+    .neon-btn {
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--neon-cyan);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+      transition: 0.16s ease;
+    }
+    .neon-btn:hover {
+      background: var(--neon-cyan);
+      color: #05070e;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.65);
+    }
+    .neon-btn.purple {
+      border-color: rgba(168, 85, 247, 0.6);
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
+    }
+    .neon-btn.purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
+    }
+    .neon-btn.green {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+    }
+    .neon-btn.green:hover {
+      background: var(--neon-green);
+      color: #04130f;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.65);
+    }
+    .neon-btn.danger {
+      border-color: rgba(244, 63, 94, 0.6);
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.2);
+    }
+    .neon-btn.danger:hover {
+      background: var(--neon-red);
+      color: #fff;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.6);
+    }
+
+    /* Sections */
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; }
+
+    /* KPI Grid (1st Image Configuration) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--bar-color, var(--neon-cyan));
+      box-shadow: 0 0 12px var(--bar-color, var(--neon-cyan));
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11.5px; color: var(--neon-green); font-weight: 600; }
+
+    /* Analytics + Activity Row */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card-head h3 { font-size: 15px; font-weight: 800; }
+    .card-head span { font-size: 11.5px; color: var(--muted); }
+
+    .activity-list { display: flex; flex-direction: column; gap: 10px; }
+    .act-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .act-left { display: flex; align-items: center; gap: 10px; }
+    .act-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .act-title { font-size: 12.5px; font-weight: 700; }
+    .act-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-tag.on { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status-tag.off { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    /* Forms & Switches */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .field label { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      background: #090c14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
+
+    .kill-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .cat-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: var(--neon-green);
+      color: #04130f;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.5);
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        padding: 10px 14px;
+      }
+      .logo-mark { margin-bottom: 0; }
+      .nav-group { flex-direction: row; width: auto; }
+      .form-grid, .cat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <!-- Slim Pill Dock -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo-mark">CS</div>
+      <div class="nav-group">
+        <button class="nav-btn active" onclick="openView('overview', this)" title="Dashboard">📊</button>
+        <button class="nav-btn" onclick="openView('users', this)" title="Users & Bots">👥</button>
+        <button class="nav-btn" onclick="openView('categories', this)" title="Bot Categories">🧩</button>
+        <button class="nav-btn" onclick="openView('control', this)" title="Kill Switch & Updates">🛡️</button>
+      </div>
+    </div>
+    <button class="nav-btn" onclick="syncFirebase()" title="Sync Live Data">🔄</button>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main">
+    <header class="topbar">
+      <div class="pill-tabs">
+        <button class="pill-tab active" onclick="openView('overview')">Overview</button>
+        <button class="pill-tab" onclick="openView('users')">Users & Bots</button>
+        <button class="pill-tab" onclick="openView('categories')">Bot Categories</button>
+        <button class="pill-tab" onclick="openView('control')">App Control</button>
+      </div>
+      <div class="top-right">
+        <button class="neon-btn green" id="masterQuickBtn" onclick="toggleMasterSwitch()">System: ONLINE</button>
+        <div class="admin-badge">
+          <div class="av">H</div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: OVERVIEW (1st Image Layout + 3rd Image Neon) -->
+    <section class="view active" id="view-overview">
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--bar-color:#22d3ee;">
+          <div class="kpi-label">Total Users</div>
+          <div class="kpi-val" id="statUsers">0</div>
+          <div class="kpi-sub">Live Telegram Users</div>
+        </div>
+        <div class="kpi-card" style="--bar-color:#10b981;">
+          <div class="kpi-label">Active Bots</div>
+          <div class="kpi-val" id="statActive">0</div>
+          <div class="kpi-sub">Currently Running</div>
+        </div>
+        <div class="kpi-card" style="--bar-color:#a855f7;">
+          <div class="kpi-label">APKs Built</div>
+          <div class="kpi-val" id="statBuilds">0</div>
+          <div class="kpi-sub">Cloud Builds</div>
+        </div>
+        <div class="kpi-card" style="--bar-color:#fbbf24;">
+          <div class="kpi-label">APK Categories</div>
+          <div class="kpi-val" id="statCats">0</div>
+          <div class="kpi-sub">Dynamic Workflows</div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Network & Build Activity</h3>
+            <span>Last 7 Days</span>
+          </div>
+          <canvas id="activityChart" height="125"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Activity</h3>
+            <span>Live Feed</span>
+          </div>
+          <div class="activity-list" id="activityFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: USERS & SINGLE BAN CONTROL -->
+    <section class="view" id="view-users">
+      <div class="card">
+        <div class="card-head">
+          <h3>👥 Users & Running Bots</h3>
+          <input type="text" id="userSearch" oninput="renderUsers()" placeholder="Search ID or name..." style="background:#090c14;border:1px solid var(--border);color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;outline:none;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Telegram ID</th>
+                <th>Coins</th>
+                <th>Builds</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DYNAMIC BOT CATEGORIES & THEMES -->
+    <section class="view" id="view-categories">
+      <div class="card">
+        <div class="card-head">
+          <h3>➕ Add New APK Category (Update Bot Remotely)</h3>
+          <span>No code edit needed</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Category Name</label>
+            <input type="text" id="catName" placeholder="e.g. Special Feature Bot APK" />
+          </div>
+          <div class="field">
+            <label>GitHub Workflow File (.yml)</label>
+            <input type="text" id="catWorkflow" placeholder="e.g. build_special.yml" />
+          </div>
+          <div class="field">
+            <label>Coin Cost per Build</label>
+            <input type="number" id="catCost" value="2" min="1" />
+          </div>
+          <div class="field">
+            <label>Theme Icon / Emoji</label>
+            <input type="text" id="catIcon" value="⚡" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="neon-btn purple" onclick="addCategory()">+ Add Category to Bot</button>
+        </div>
+
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GLOBAL KILL SWITCH & REMOTE UPDATE -->
+    <section class="view" id="view-control">
+      <div class="kill-box">
+        <div>
+          <h3 style="font-size:16px;">🚨 Global App Kill Switch</h3>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Turn OFF all built APKs at once for maintenance, or turn them back ON.</p>
+        </div>
+        <button class="neon-btn danger" id="killSwitchBtn" onclick="toggleMasterSwitch()">Turn ALL Apps OFF</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>📲 Remote App Update Alert</h3>
+          <span>Push to all APKs</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Latest App Version</label>
+            <input type="text" id="updVersion" placeholder="e.g. 2.0" value="1.0" />
+          </div>
+          <div class="field">
+            <label>Update Download URL</label>
+            <input type="text" id="updUrl" placeholder="https://t.me/codervirude" value="https://t.me/codervirude" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label>Maintenance / Update Message</label>
+          <input type="text" id="updMsg" placeholder="New update available! Please update now." value="App is under maintenance. Check @codervirude" />
+        </div>
+        <div style="margin-top:14px;">
+          <button class="neon-btn" onclick="saveRemoteConfig()">Save & Broadcast Config</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Replace with your Firebase Realtime Database URL later
+    const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
+
+    let state = {
+      masterEnabled: true,
+      update: { version: "1.0", url: "https://t.me/codervirude", message: "App is under maintenance." },
+      users: [
+        { id: "8975014624", name: "Hossain Ahmed", coins: 12, builds: 4, banned: false },
+        { id: "6234109821", name: "Rakib Hasan", coins: 3, builds: 2, banned: false },
+        { id: "5123984410", name: "Samiul Islam", coins: 0, builds: 1, banned: true },
+        { id: "7450012399", name: "Tanvir Studio", coins: 7, builds: 5, banned: false }
+      ],
+      categories: [
+        { id: "cat_utility", name: "Utility & Islamic (16 Themes)", workflow: "build_apk.yml", cost: 1, icon: "🌙" },
+        { id: "cat_special", name: "Special Feature Bot APK", workflow: "build_special.yml", cost: 3, icon: "⚡" }
+      ],
+      activity: [
+        { icon: "🚀", color: "rgba(168,85,247,0.22)", title: "New APK built by Hossain", sub: "Nur-e-Hidayat • 2m ago" },
+        { icon: "👤", color: "rgba(34,211,238,0.22)", title: "Rakib Hasan joined bot", sub: "ID: 6234109821 • 14m ago" },
+        { icon: "🛡️", color: "rgba(244,63,94,0.22)", title: "User banned remotely", sub: "ID: 5123984410 • 1h ago" },
+        { icon: "🪙", color: "rgba(16,185,129,0.22)", title: "Adsgram reward claimed", sub: "+1 Coin • 2h ago" }
+      ]
+    };
+
+    function toast(msg, err = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = err ? "#f43f5e" : "#10b981";
+      el.style.color = err ? "#fff" : "#04130f";
+      el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 2400);
+    }
+
+    function openView(id, sideBtn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      const order = ["overview", "users", "categories", "control"];
+      const idx = order.indexOf(id);
+      document.querySelectorAll(".pill-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
+      document.querySelectorAll(".sidebar .nav-group .nav-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    }
+
+    function renderAll() {
+      document.getElementById("statUsers").textContent = state.users.length;
+      document.getElementById("statActive").textContent = state.users.filter(u => !u.banned).length;
+      document.getElementById("statBuilds").textContent = state.users.reduce((s, u) => s + (u.builds || 0), 0);
+      document.getElementById("statCats").textContent = state.categories.length;
+
+      const mBtn = document.getElementById("masterQuickBtn");
+      const kBtn = document.getElementById("killSwitchBtn");
+      if (state.masterEnabled) {
+        mBtn.textContent = "System: ONLINE";
+        mBtn.className = "neon-btn green";
+        kBtn.textContent = "Turn ALL Apps OFF";
+        kBtn.className = "neon-btn danger";
+      } else {
+        mBtn.textContent = "System: OFFLINE";
+        mBtn.className = "neon-btn danger";
+        kBtn.textContent = "Turn ALL Apps ON";
+        kBtn.className = "neon-btn green";
+      }
+
+      const feed = document.getElementById("activityFeed");
+      feed.innerHTML = state.activity.map(a =>
+        `<div class="act-item"><div class="act-left"><div class="act-dot" style="background:${a.color};">${a.icon}</div><div><div class="act-title">${a.title}</div><div class="act-sub">${a.sub}</div></div></div></div>`
+      ).join("");
+
+      renderUsers();
+      renderCategories();
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById("userSearch").value || "").toLowerCase();
+      const body = document.getElementById("userTableBody");
+      body.innerHTML = state.users
+        .filter(u => u.name.toLowerCase().includes(q) || u.id.includes(q))
+        .map(u => `
+          <tr>
+            <td><strong>${u.name}</strong></td>
+            <td style="color:var(--muted);">${u.id}</td>
+            <td style="color:var(--neon-amber);font-weight:700;">${u.coins}</td>
+            <td>${u.builds}</td>
+            <td><span class="status-tag ${u.banned ? 'off' : 'on'}">${u.banned ? 'BANNED' : 'ACTIVE'}</span></td>
+            <td><button class="neon-btn ${u.banned ? 'green' : 'danger'}" onclick="toggleBan('${u.id}')">${u.banned ? 'Unban' : 'Turn OFF'}</button></td>
+          </tr>
+        `).join("");
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = state.categories.map((c, idx) => `
+        <div class="cat-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:22px;">${c.icon}</span>
+            <button class="neon-btn danger" style="padding:4px 10px;font-size:10.5px;" onclick="removeCategory(${idx})">Delete</button>
+          </div>
+          <div style="font-weight:800;font-size:13.5px;margin-top:4px;">${c.name}</div>
+          <div style="font-size:11.5px;color:var(--neon-cyan);">Workflow: ${c.workflow}</div>
+          <div style="font-size:11.5px;color:var(--neon-amber);font-weight:700;">Cost: ${c.cost} Coin(s)</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleBan(id) {
+      const u = state.users.find(x => x.id === id);
+      if (!u) return;
+      u.banned = !u.banned;
+      toast(u.banned ? `${u.name} turned OFF!` : `${u.name} restored!`, u.banned);
+      renderAll();
+  
+      pushFirebase();
+    }
+
+    function toggleMasterSwitch() {
+      state.masterEnabled = !state.masterEnabled;
+      toast(state.masterEnabled ? "All Apps turned ON!" : "All Apps turned OFF!", !state.masterEnabled);
+      renderAll();
+      pushFirebase();
+    }
+
+    function addCategory() {
+      const name = document.getElementById("catName").value.trim();
+      const workflow = document.getElementById("catWorkflow").value.trim();
+      const cost = parseInt(document.getElementById("catCost").value || "1", 10);
+      const icon = document.getElementById("catIcon").value.trim() || "⚡";
+      if (!name || !workflow) return toast("Enter name and workflow file!", true);
+
+      state.categories.push({ id: "cat_" + Date.now(), name, workflow, cost, icon });
+      document.getElementById("catName").value = "";
+      document.getElementById("catWorkflow").value = "";
+      toast("New category added to Bot!");
+      renderAll();
+      pushFirebase();
+    }
+
+    function removeCategory(idx) {
+      state.categories.splice(idx, 1);
+      toast("Category removed", true);
+      renderAll();
+      pushFirebase();
+    }
+
+    function saveRemoteConfig() {
+      state.update.version = document.getElementById("updVersion").value.trim();
+      state.update.url = document.getElementById("updUrl").value.trim();
+      state.update.message = document.getElementById("updMsg").value.trim();
+      toast("Update config saved & synced!");
+      pushFirebase();
+    }
+
+    async function pushFirebase() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(FIREBASE_DB_URL + "/studio_config.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+      } catch (e) {}
+    }
+
+    async function syncFirebase() {
+      if (!FIREBASE_DB_URL) return toast("Demo Mode active (add Firebase URL)");
+      try {
+        const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
+        const data = await res.json();
+        if (data) { state = data; renderAll(); toast("Synced with Firebase!"); }
+      } catch (e) { toast("Sync failed", true); }
+    }
+
+    // Neon Line Chart
+    const ctx = document.getElementById("activityChart").getContext("2d");
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [
+          {
+            label: "APK Builds",
+            data: [12, 19, 15, 29, 24, 38, 34],
+            borderColor: "#a855f7",
+            backgroundColor: "rgba(168, 85, 247, 0.14)",
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.42
+          },
+          {
+            label: "Active Users",
+            data: [22, 28, 25, 34, 42, 48, 55],
+            borderColor: "#22d3ee",
+            borderDash: [5, 5],
+            borderWidth: 2,
+            fill: false,
+            tension: 0.42
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#94a3b8" } } },
+        scales: {
+          x: { ticks: { color: "#64748b" }, grid: { color: "rgba(255,255,255,0.04)" } },
+          y: { ticks: { color: "#64748b" }, grid: { color: "rgba(255,255,255,0.04)" } }
+        }
+      }
+    });
+
+    renderAll();
+    syncFirebase();
+  </script>
+</body>
+</html>

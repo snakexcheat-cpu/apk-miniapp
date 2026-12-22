@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cloud APK Builder Studio</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Adsgram Rewarded Ad SDK -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(18, 24, 38, 0.72);
+      --surface-solid: #111625;
+      --surface-2: rgba(25, 34, 56, 0.75);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-light: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --cyan: #22d3ee;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 95%, rgba(34, 211, 238, 0.12), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 98px;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      padding: 16px 15px 20px;
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .page.active { display: block; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      padding: 5px 14px 5px 5px;
+      border-radius: 999px;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+    }
+    .user-chip .u-info { display: flex; flex-direction: column; }
+    .user-chip .u-name { font-size: 13px; font-weight: 700; line-height: 1.1; }
+    .user-chip .u-role { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.3px; }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      cursor: pointer;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    /* Premium Virtual Wallet Card */
+    .wallet-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1e293b 0%, #312e81 48%, #581c87 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      box-shadow: 0 18px 40px -12px rgba(99, 102, 241, 0.45);
+    }
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .wc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .wc-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+    }
+    .wc-badge {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .wc-balance {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .wc-balance .num {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+    .wc-balance .unit {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+    }
+    .wc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Quick Actions */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .qa-btn {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 6px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .qa-btn:active { transform: scale(0.94); border-color: var(--border-light); }
+    .qa-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+    .qa-btn span { font-size: 11px; font-weight: 600; color: #e2e8f0; }
+
+    /* Highlight Banner */
+    .ad-hero {
+      background: linear-gradient(120deg, #4f46e5 0%, #9333ea 55%, #db2777 100%);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 28px -8px rgba(147, 51, 234, 0.5);
+      transition: transform 0.15s ease;
+    }
+    .ad-hero:active { transform: scale(0.98); }
+    .ad-hero h3 { font-size: 15.5px; font-weight: 800; line-height: 1.25; }
+    .ad-hero p { font-size: 11.5px; opacity: 0.92; margin-top: 4px; }
+    .ad-hero .go-tag {
+      margin-top: 10px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .ad-hero .hero-emoji { font-size: 42px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3)); }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 2px 10px;
+    }
+    .sec-head h2 { font-size: 14.5px; font-weight: 800; letter-spacing: 0.1px; }
+    .sec-head span {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease;
+    }
+    .gc-left { display: flex; align-items: center; gap: 12px; }
+    .gc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gc-title { font-size: 13.5px; font-weight: 700; }
+    .gc-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .action-btn {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+    .action-btn.gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+    .action-btn.green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); box-shadow: none; }
+
+    /* Theme Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .theme-card {
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .theme-card::after {
+      content: "✓";
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: 0.15s ease;
+    }
+    .theme-card.selected {
+      border-color: #fff;
+      transform: scale(0.97);
+      box-shadow: 0 10px 24px -6px rgba(255, 255, 255, 0.25);
+    }
+    .theme-card.selected::after { opacity: 1; transform: scale(1); }
+    .theme-card .t-icon { font-size: 26px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
+    .theme-card .t-name { font-size: 12.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+
+    /* Forms */
+    .form-box {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .field input {
+      width: 100%;
+      background: rgba(5, 7, 14, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(95deg, #3b82f6, #8b5cf6, #ec4899);
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 10px 26px -6px rgba(139, 92, 246, 0.55);
+      transition: transform 0.14s ease;
+    }
+    .primary-cta:active { transform: scale(0.97); }
+
+    /* Daily Grid */
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .day-box {
+      background: rgba(5, 7, 14, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 4px;
+      text-align: center;
+    }
+    .day-box.active {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 18px -6px rgba(236, 72, 153, 0.55);
+    }
+    .day-box .d-lbl { font-size: 9.5px; opacity: 0.85; font-weight: 700; letter-spacing: 0.4px; }
+    .day-box .d-ico { font-size: 20px; margin: 5px 0; }
+    .day-box .d-val { font-size: 11.5px; font-weight: 800; }
+
+    /* Profile Header */
+    .profile-hero {
+      text-align: center;
+      padding: 20px 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 12px;
+    }
+    .profile-hero .big-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.4);
+    }
+    .profile-hero h3 { font-size: 18px; font-weight: 800; }
+    .profile-hero p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Floating Bottom Dock */
+    .bottom-nav {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(13, 18, 30, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 7px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 100;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 7px 0;
+      border-radius: 17px;
+      transition: 0.18s ease;
+    }
+    .nav-item .ico { font-size: 18px; }
+    .nav-item.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: none;
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <!-- PAGE 1: HOME -->
+  <div class="page active" id="page-home">
+    <div class="topbar">
+      <div class="user-chip">
+        <div class="avatar" id="avatarLetter">B</div>
+        <div class="u-info">
+          <span class="u-name" id="userName">Builder</span>
+          <span class="u-role">CLOUD STUDIO</span>
+        </div>
+      </div>
+      <button class="status-pill" onclick="watchRewardedAd()">
+        <span class="pulse-dot"></span>
+        <span>+1 FREE</span>
+      </button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wc-top">
+        <span class="wc-label">Available Balance</span>
+        <span class="wc-badge">⚡ 1 Coin = 1 APK</span>
+      </div>
+      <div class="wc-balance">
+        <span class="num" id="coinBalance">0</span>
+        <span class="unit">COINS</span>
+      </div>
+      <div class="wc-footer">
+        <span>GitHub Actions Cloud Engine</span>
+        <span>16 Pro Themes</span>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="qa-btn" onclick="switchTab('build')">
+        <div class="qa-ico" style="background: linear-gradient(135deg,#2563eb,#38bdf8);">🚀</div>
+        <span>Build</span>
+      </button>
+      <button class="qa-btn" onclick="watchRewardedAd()">
+        <div class="qa-ico" style="background: linear-gradient(135deg,#f59e0b,#ea580c);">📺</div>
+        <span>Watch Ad</span>
+      </button>
+      <button class="qa-btn" onclick="shareInvite()">
+        <div class="qa-ico" style="background: linear-gradient(135deg,#7c3aed,#ec4899);">👥</div>
+        <span>Invite</span>
+      </button>
+      <button class="qa-btn" onclick="switchTab('earn')">
+        <div class="qa-ico" style="background: linear-gradient(135deg,#10b981,#0d9488);">🎯</div>
+        <span>Earn</span>
+      </button>
+    </div>
+
+    <div class="ad-hero" onclick="watchRewardedAd()">
+      <div>
+        <h3>Instant Coin Reward!<br>Watch 1 Short Video</h3>
+        <p>Complete the video to unlock +1 Coin instantly</p>
+        <span class="go-tag">TAP TO WATCH ›</span>
+      </div>
+      <div class="hero-emoji">🎁</div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Quick Access</h2>
+      <span>Studio Tools</span>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(99,102,241,0.18);">🪙</div>
+        <div>
+          <div class="gc-title">Watch Rewarded Ad</div>
+          <div class="gc-sub">Earn +1 Coin per full view</div>
+        </div>
+      </div>
+      <button class="action-btn" onclick="watchRewardedAd()">WATCH</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(16,185,129,0.18);">⚡</div>
+        <div>
+          <div class="gc-title">New APK Build</div>
+          <div class="gc-sub">Choose from 16 modern templates</div>
+        </div>
+      </div>
+      <button class="action-btn green" onclick="switchTab('build')">CREATE</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(245,158,11,0.18);">👥</div>
+        <div>
+          <div class="gc-title">Invite Friends</div>
+          <div class="gc-sub">Earn +2 Coins for every invite</div>
+        </div>
+      </div>
+      <button class="action-btn gold" onclick="shareInvite()">INVITE</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: BUILD -->
+  <div class="page" id="page-build">
+    <div class="sec-head" style="margin-top: 2px;">
+      <h2>🔥 Choose App Theme</h2>
+      <span>16 Templates</span>
+    </div>
+    <div class="theme-grid" id="themeGrid"></div>
+
+    <div class="sec-head">
+      <h2>⚙️ App Configuration</h2>
+      <span>Cost: 1 Coin</span>
+    </div>
+    <div class="form-box">
+      <div class="field">
+        <label>App Name</label>
+        <input type="text" id="appName" placeholder="e.g. Nur-e-Hidayat" />
+      </div>
+      <div class="field">
+        <label>Target Telegram Bot Token</label>
+        <input type="text" id="targetToken" placeholder="123456:ABC-DEF..." />
+      </div>
+      <div class="field">
+        <label>Target Chat ID</label>
+        <input type="text" id="targetChatId" placeholder="e.g. 8975014624" />
+      </div>
+      <button class="primary-cta" onclick="submitBuild()">🚀 Start Cloud Build (1 Coin)</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: EARN -->
+  <div class="page" id="page-earn">
+    <div class="sec-head" style="margin-top: 2px;">
+      <h2>🎁 Daily Check-in</h2>
+      <span>Streak Bonus</span>
+    </div>
+    <div class="form-box" style="margin-bottom: 16px;">
+      <div class="daily-grid">
+        <div class="day-box active">
+          <div class="d-lbl">DAY 1</div>
+          <div class="d-ico">🪙</div>
+          <div class="d-val">+1</div>
+        </div>
+        <div class="day-box">
+          <div class="d-lbl">DAY 2</div>
+          <div class="d-ico">🪙</div>
+          <div class="d-val">+1</div>
+        </div>
+        <div class="day-box">
+          <div class="d-lbl">DAY 3</div>
+          <div class="d-ico">🪙</div>
+          <div class="d-val">+2</div>
+        </div>
+        <div class="day-box">
+          <div class="d-lbl">DAY 4</div>
+          <div class="d-ico">💎</div>
+          <div class="d-val">+3</div>
+        </div>
+      </div>
+      <button class="primary-cta" onclick="watchRewardedAd()">📺 Watch Ad & Claim +1 Coin</button>
+    </div>
+
+    <div class="sec-head">
+      <h2>🎯 Missions</h2>
+      <span>Extra Coins</span>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(59,130,246,0.18);">📺</div>
+        <div>
+          <div class="gc-title">Sponsor Video</div>
+          <div class="gc-sub">+1 Coin • Instant credit</div>
+        </div>
+      </div>
+      <button class="action-btn" onclick="watchRewardedAd()">START</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(14,165,233,0.18);">✈️</div>
+        <div>
+          <div class="gc-title">Official Channel</div>
+          <div class="gc-sub">Updates & free tips</div>
+        </div>
+      </div>
+      <button class="action-btn" onclick="openSponsorLink('https://t.me/codervirude')">JOIN</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-left">
+        <div class="gc-icon" style="background: rgba(236,72,153,0.18);">👥</div>
+        <div>
+          <div class="gc-title">Refer a Friend</div>
+          <div class="gc-sub">+2 Coins per friend</div>
+        </div>
+      </div>
+      <button class="action-btn gold" onclick="shareInvite()">INVITE</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4: PROFILE -->
+  <div class="page" id="page-profile">
+    <div class="profile-hero">
+      <div class="big-avatar" id="profAvatar">B</div>
+      <h3 id="profName">Builder</h3>
+      <p>Telegram ID: <span id="profId">N/A</span></p>
+    </div>
+
+    <div class="form-box">
+      <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
+        <div class="gc-sub">Coin Balance</div>
+        <div class="gc-title" style="color: var(--gold); font-size: 16px;"><span id="profCoins">0</span> Coins</div>
+      </div>
+      <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
+        <div class="gc-sub">Cloud Engine</div>
+        <div class="gc-title" style="color: #34d399;">Active • Online</div>
+      </div>
+      <button class="primary-cta" onclick="watchRewardedAd()">📺 Earn Free Coins</button>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Dock -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <span class="ico">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" data-tab="build" onclick="switchTab('build')">
+      <span class="ico">🚀</span><span>Build</span>
+    </button>
+    <button class="nav-item" data-tab="earn" onclick="switchTab('earn')">
+      <span class="ico">🎁</span><span>Earn</span>
+    </button>
+    <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+      <span class="ico">👤</span><span>Profile</span>
+    </button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    // Replace with your NEW Live Adsgram Block ID
+    const ADSGRAM_BLOCK_ID = "67041";
+    const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
+
+async function loadLiveStudioConfig() {
+  try {
+    const res = await fetch(FIREBASE_DB_URL + "/studio_config.json");
+    const cfg = await res.json();
+    if (!cfg) return;
+
+    // 1. Global Kill Switch check
+    if (cfg.masterEnabled === false) {
+      document.body.innerHTML =
+        "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
+        "<div><h2 style='font-size:22px;margin-bottom:8px;'>🛠️ Maintenance Mode</h2>" +
+        "<p style='color:#94a3b8;font-size:14px;'>" + (cfg.update?.message || "App is temporarily turned off by Admin.") + "</p></div></div>";
+      return;
+    }
+
+    // 2. Single User Ban check
+    const u = (cfg.users || []).find(x => String(x.id) === String(userId));
+    if (u && u.banned) {
+      document.body.innerHTML =
+        "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
+        "<div><h2 style='font-size:22px;margin-bottom:8px;color:#f43f5e;'>🚫 Access Restricted</h2>" +
+        "<p style='color:#94a3b8;font-size:14px;'>Your account has been disabled by Admin.</p></div></div>";
+      return;
+    }
+
+    // 3. Live Coin sync (if available)
+    if (u && typeof u.coins === "number") {
+      coins = u.coins;
+      updateCoinUI();
+    }
+  } catch (e) {
+    console.log("Firebase check skipped:", e);
+  }
+}
+
+
+
+    let AdController = null;
+
+    const user = tg.initDataUnsafe?.user;
+    const firstName = user?.first_name || "Builder";
+    const userId = user?.id || "N/A";
+    const initial = firstName.charAt(0).toUpperCase();
+
+    document.getElementById("userName").textContent = firstName;
+    document.getElementById("profName").textContent = firstName;
+    document.getElementById("profId").textContent = userId;
+    document.getElementById("avatarLetter").textContent = initial;
+    document.getElementById("profAvatar").textContent = initial;
+
+    const params = new URLSearchParams(window.location.search);
+    let coins = parseInt(params.get("coins") || "0", 10);
+    const botUsername = params.get("bot") || "apksbuildersbot";
+
+    function updateCoinUI() {
+      document.getElementById("coinBalance").textContent = coins;
+      document.getElementById("profCoins").textContent = coins;
+    }
+    updateCoinUI();
+   
+    loadLiveStudioConfig();
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.background = isErr ? "#f43f5e" : "#10b981";
+      el.style.color = isErr ? "#fff" : "#052e16";
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const themes = [
+      { id: "01_islamic_noor", name: "Nur-e-Hidayat", icon: "🌙", bg: "linear-gradient(135deg,#059669,#10b981)" },
+      { id: "02_virus_cleaner", name: "Virus Shield", icon: "🛡️", bg: "linear-gradient(135deg,#2563eb,#38bdf8)" },
+      { id: "03_phone_cleaner", name: "Phone Cleaner", icon: "🧹", bg: "linear-gradient(135deg,#7c3aed,#a855f7)" },
+      { id: "04_file_share", name: "File Share", icon: "📁", bg: "linear-gradient(135deg,#ea580c,#fb923c)" },
+      { id: "05_tiktok_tools", name: "TikTok Tools", icon: "🎵", bg: "linear-gradient(135deg,#db2777,#f43f5e)" },
+      { id: "06_wifi_speed", name: "WiFi Speed", icon: "📶", bg: "linear-gradient(135deg,#0284c7,#22d3ee)" },
+      { id: "07_battery_info", name: "Battery Info", icon: "🔋", bg: "linear-gradient(135deg,#16a34a,#84cc16)" },
+      { id: "08_app_manager", name: "App Manager", icon: "📦", bg: "linear-gradient(135deg,#4f46e5,#818cf8)" },
+      { id: "09_ramadan_prayer", name: "Ramadan Salah", icon: "🕌", bg: "linear-gradient(135deg,#0f766e,#14b8a6)" },
+      { id: "10_gaming_hub", name: "Gaming Hub", icon: "🎮", bg: "linear-gradient(135deg,#9333ea,#ec4899)" },
+      { id: "11_finance_wallet", name: "Finance Wallet", icon: "💰", bg: "linear-gradient(135deg,#ca8a04,#facc15)" },
+      { id: "12_study_focus", name: "Study Focus", icon: "📚", bg: "linear-gradient(135deg,#1d4ed8,#60a5fa)" },
+      { id: "13_creator_studio", name: "Creator Studio", icon: "🎨", bg: "linear-gradient(135deg,#be123c,#fb7185)" },
+      { id: "14_weather_nature", name: "Weather Hub", icon: "⛅", bg: "linear-gradient(135deg,#0369a1,#38bdf8)" },
+      { id: "15_health_fitness", name: "Health Fitness", icon: "💪", bg: "linear-gradient(135deg,#15803d,#4ade80)" },
+      { id: "16_minimal_ivory", name: "Ivory Theme", icon: "✨", bg: "linear-gradient(135deg,#475569,#94a3b8)" }
+    ];
+
+    let selectedTheme = themes[0].id;
+    const grid = document.getElementById("themeGrid");
+    themes.forEach((t, i) => {
+      const card = document.createElement("div");
+      card.className = "theme-card" + (i === 0 ? " selected" : "");
+      card.style.background = t.bg;
+      card.innerHTML = "<div class=\"t-icon\">" + t.icon + "</div><div class=\"t-name\">" + (i + 1) + ". " + t.name + "</div>";
+      card.onclick = () => {
+        document.querySelectorAll(".theme-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedTheme = t.id;
+      };
+      grid.appendChild(card);
+    });
+
+    function watchRewardedAd() {
+      if (!AdController && window.Adsgram) {
+        AdController = window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID });
+      }
+      if (!AdController) {
+        showToast("Ad SDK not ready! Please try again.", true);
+        return;
+      }
+      AdController.show()
+        .then(() => {
+          coins += 1;
+          updateCoinUI();
+          showToast("✅ +1 Coin added!");
+          tg.sendData(JSON.stringify({ action: "ad_reward" }));
+        })
+        .catch(() => {
+          showToast("❌ Please watch the full ad to earn coins!", true);
+        });
+    }
+
+    function openSponsorLink(url) {
+      tg.openTelegramLink(url);
+    }
+
+    function shareInvite() {
+      const refLink = "https://t.me/" + botUsername + "?start=" + userId;
+      const text = encodeURIComponent("Build Cloud APKs for free with this bot!");
+      tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + text);
+    }
+
+    function submitBuild() {
+      const appName = document.getElementById("appName").value.trim();
+      const targetToken = document.getElementById("targetToken").value.trim();
+      const targetChatId = document.getElementById("targetChatId").value.trim();
+
+      if (coins < 1) {
+        showToast("❌ Insufficient coins! Watch an ad first.", true);
+        switchTab("earn");
+        return;
+      }
+      if (!appName) return showToast("Please enter App Name!", true);
+      if (!targetToken.includes(":")) return showToast("Please enter a valid Bot Token!", true);
+      if (!targetChatId) return showToast("Please enter Target Chat ID!", true);
+
+      tg.sendData(JSON.stringify({
+        action: "build",
+        theme: selectedTheme,
+        app_name: appName,
+        target_token: targetToken,
+        target_chat_id: targetChatId
+      }));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
