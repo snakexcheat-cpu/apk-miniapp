@@ -46,7 +46,7 @@
       gap: 14px;
     }
 
-    /* Left Slim Pill Dock (2nd & 3rd Image Style) */
+    /* Left Slim Pill Dock */
     .sidebar {
       width: 68px;
       background: var(--panel);
@@ -234,7 +234,7 @@
     .view { display: none; flex-direction: column; gap: 16px; }
     .view.active { display: flex; }
 
-    /* KPI Grid (1st Image Configuration) */
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -453,7 +453,7 @@
       </div>
     </header>
 
-    <!-- VIEW 1: OVERVIEW (1st Image Layout + 3rd Image Neon) -->
+    <!-- VIEW 1: OVERVIEW -->
     <section class="view active" id="view-overview">
       <div class="kpi-grid">
         <div class="kpi-card" style="--bar-color:#22d3ee;">
@@ -540,7 +540,7 @@
           </div>
           <div class="field">
             <label>Coin Cost per Build</label>
-            <input type="number" id="catCost" value="2" min="1" />
+            <input type="number" id="catCost" value="5" min="1" />
           </div>
           <div class="field">
             <label>Theme Icon / Emoji</label>
@@ -592,8 +592,8 @@
   </main>
 
   <script>
-    // Replace with your Firebase Realtime Database URL later
     const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
+    const DEFAULT_BUILD_COST = 5;
 
     let state = {
       masterEnabled: true,
@@ -605,8 +605,8 @@
         { id: "7450012399", name: "Tanvir Studio", coins: 7, builds: 5, banned: false }
       ],
       categories: [
-        { id: "cat_utility", name: "Utility & Islamic (16 Themes)", workflow: "build_apk.yml", cost: 1, icon: "🌙" },
-        { id: "cat_special", name: "Special Feature Bot APK", workflow: "build_special.yml", cost: 3, icon: "⚡" }
+        { id: "cat_utility", name: "Utility & Islamic (16 Themes)", workflow: "build_apk.yml", cost: DEFAULT_BUILD_COST, icon: "🌙" },
+        { id: "cat_special", name: "Special Feature Bot APK", workflow: "build_special.yml", cost: DEFAULT_BUILD_COST, icon: "⚡" }
       ],
       activity: [
         { icon: "🚀", color: "rgba(168,85,247,0.22)", title: "New APK built by Hossain", sub: "Nur-e-Hidayat • 2m ago" },
@@ -667,13 +667,13 @@
       const q = (document.getElementById("userSearch").value || "").toLowerCase();
       const body = document.getElementById("userTableBody");
       body.innerHTML = state.users
-        .filter(u => u.name.toLowerCase().includes(q) || u.id.includes(q))
+        .filter(u => String(u.name || "").toLowerCase().includes(q) || String(u.id || "").includes(q))
         .map(u => `
           <tr>
             <td><strong>${u.name}</strong></td>
             <td style="color:var(--muted);">${u.id}</td>
-            <td style="color:var(--neon-amber);font-weight:700;">${u.coins}</td>
-            <td>${u.builds}</td>
+            <td style="color:var(--neon-amber);font-weight:700;">${u.coins ?? 0}</td>
+            <td>${u.builds ?? 0}</td>
             <td><span class="status-tag ${u.banned ? 'off' : 'on'}">${u.banned ? 'BANNED' : 'ACTIVE'}</span></td>
             <td><button class="neon-btn ${u.banned ? 'green' : 'danger'}" onclick="toggleBan('${u.id}')">${u.banned ? 'Unban' : 'Turn OFF'}</button></td>
           </tr>
@@ -696,12 +696,11 @@
     }
 
     function toggleBan(id) {
-      const u = state.users.find(x => x.id === id);
+      const u = state.users.find(x => String(x.id) === String(id));
       if (!u) return;
       u.banned = !u.banned;
       toast(u.banned ? `${u.name} turned OFF!` : `${u.name} restored!`, u.banned);
       renderAll();
-  
       pushFirebase();
     }
 
@@ -715,7 +714,7 @@
     function addCategory() {
       const name = document.getElementById("catName").value.trim();
       const workflow = document.getElementById("catWorkflow").value.trim();
-      const cost = parseInt(document.getElementById("catCost").value || "1", 10);
+      const cost = parseInt(document.getElementById("catCost").value || String(DEFAULT_BUILD_COST), 10);
       const icon = document.getElementById("catIcon").value.trim() || "⚡";
       if (!name || !workflow) return toast("Enter name and workflow file!", true);
 
@@ -769,6 +768,7 @@
               banned: !!u.banned
             })),
             categories: data.categories || state.categories || [],
+            activity: data.activity || state.activity || [],
             update: { ...state.update, ...(data.update || {}) },
             masterEnabled: data.masterEnabled !== undefined ? data.masterEnabled : state.masterEnabled
           };
