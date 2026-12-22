@@ -930,7 +930,7 @@
     }
 
     function shareInvite() {
-      const refLink = "https://t.me/" + botUsername + "?start=" + userId;
+      const refLink = "https://t.me/" + botUsername + "?start=ref_" + userId;
       const text = encodeURIComponent("Build Cloud APKs for free with this bot!");
       tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + text);
     }
