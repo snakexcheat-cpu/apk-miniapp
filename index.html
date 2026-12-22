@@ -400,6 +400,7 @@
       transition: transform 0.14s ease;
     }
     .primary-cta:active { transform: scale(0.97); }
+    .primary-cta:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .daily-grid {
       display: grid;
@@ -533,7 +534,7 @@
       </div>
       <div class="wc-footer">
         <span>GitHub Actions Cloud Engine</span>
-        <span>16 Pro Themes</span>
+        <span id="adQuotaFooter">Ads: 0/15</span>
       </div>
     </div>
 
@@ -560,7 +561,7 @@
       <div>
         <h3>Instant Coin Reward!<br>Watch 1 Short Video</h3>
         <p id="heroAdDesc">Complete the video to unlock +1 Coin instantly</p>
-        <span class="go-tag">TAP TO WATCH ›</span>
+        <span class="go-tag" id="heroAdTag">TAP TO WATCH ›</span>
       </div>
       <div class="hero-emoji">🎁</div>
     </div>
@@ -578,7 +579,7 @@
           <div class="gc-sub" id="quickAdSub">Earn +1 Coin per full view</div>
         </div>
       </div>
-      <button class="action-btn" onclick="watchRewardedAd()">WATCH</button>
+      <button class="action-btn" id="quickAdBtn" onclick="watchRewardedAd()">WATCH</button>
     </div>
 
     <div class="glass-card">
@@ -637,7 +638,7 @@
   <div class="page" id="page-earn">
     <div class="sec-head" style="margin-top: 2px;">
       <h2>🎁 Daily Check-in</h2>
-      <span>Streak Bonus</span>
+      <span id="earnQuotaTag">0 / 15 Ads</span>
     </div>
     <div class="form-box" style="margin-bottom: 16px;">
       <div class="daily-grid">
@@ -678,7 +679,7 @@
           <div class="gc-sub" id="missionAdSub">+1 Coin • Instant credit</div>
         </div>
       </div>
-      <button class="action-btn" onclick="watchRewardedAd()">START</button>
+      <button class="action-btn" id="missionAdBtn" onclick="watchRewardedAd()">START</button>
     </div>
 
     <div class="glass-card">
@@ -718,6 +719,10 @@
         <div class="gc-title" style="color: var(--gold); font-size: 16px;"><span id="profCoins">0</span> Coins</div>
       </div>
       <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
+        <div class="gc-sub">Today's Ads</div>
+        <div class="gc-title" style="color: var(--cyan);"><span id="profAds">0 / 15</span></div>
+      </div>
+      <div class="glass-card" style="margin:0; border:none; padding: 4px 2px; background:transparent;">
         <div class="gc-sub">APKs Built</div>
         <div class="gc-title" style="color: #38bdf8;"><span id="profBuilds">0</span></div>
       </div>
@@ -725,7 +730,7 @@
         <div class="gc-sub">Cloud Engine</div>
         <div class="gc-title" style="color: #34d399;">Active • Online</div>
       </div>
-      <button class="primary-cta" onclick="watchRewardedAd()">📺 Earn Free Coins</button>
+      <button class="primary-cta" id="profAdBtn" onclick="watchRewardedAd()">📺 Earn Free Coins</button>
     </div>
   </div>
 
@@ -752,10 +757,14 @@
 
     const ADSGRAM_BLOCK_ID = "67120";
     const FIREBASE_DB_URL = "https://apk-studio-61658-default-rtdb.firebaseio.com";
+    const AD_COOLDOWN_SEC = 45;
 
     let buildCost = 5;
     let adReward = 1;
     let referralBonus = 2;
+    let dailyAdLimit = 15;
+    let adCountToday = 0;
+    let lastAdTs = 0;
     let buildsCount = 0;
     let AdController = null;
 
@@ -774,6 +783,10 @@
     let coins = parseInt(params.get("coins") || "0", 10);
     const botUsername = params.get("bot") || "apksbuildersbot";
 
+    function getTodayUtc() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
     function updateCoinUI() {
       document.getElementById("coinBalance").textContent = coins;
       document.getElementById("profCoins").textContent = coins;
@@ -781,15 +794,25 @@
     }
 
     function updateEconomyUI() {
-      document.getElementById("topFreeBadge").textContent = `+${adReward} FREE`;
+      const limitReached = adCountToday >= dailyAdLimit;
+      document.getElementById("topFreeBadge").textContent = limitReached ? "LIMIT" : `+${adReward} FREE`;
       document.getElementById("walletCostBadge").textContent = `⚡ ${buildCost} Coins = 1 APK`;
-      document.getElementById("heroAdDesc").textContent = `Complete the video to unlock +${adReward} Coin instantly`;
-      document.getElementById("quickAdSub").textContent = `Earn +${adReward} Coin per full view`;
+      document.getElementById("adQuotaFooter").textContent = `Ads: ${adCountToday}/${dailyAdLimit}`;
+      document.getElementById("earnQuotaTag").textContent = `${adCountToday} / ${dailyAdLimit} Ads`;
+      document.getElementById("profAds").textContent = `${adCountToday} / ${dailyAdLimit}`;
+      document.getElementById("heroAdDesc").textContent = limitReached
+        ? "Daily ad reward limit reached. Come back tomorrow!"
+        : `Complete the video to unlock +${adReward} Coin instantly`;
+      document.getElementById("heroAdTag").textContent = limitReached ? "LIMIT REACHED" : "TAP TO WATCH ›";
+      document.getElementById("quickAdSub").textContent = `Earn +${adReward} Coin (${adCountToday}/${dailyAdLimit} today)`;
       document.getElementById("quickRefSub").textContent = `Earn +${referralBonus} Coins for every invite`;
       document.getElementById("buildCostTag").textContent = `Cost: ${buildCost} Coins`;
       document.getElementById("buildSubmitBtn").textContent = `🚀 Start Cloud Build (${buildCost} Coins)`;
-      document.getElementById("earnAdBtn").textContent = `📺 Watch Ad & Claim +${adReward} Coin`;
-      document.getElementById("missionAdSub").textContent = `+${adReward} Coin • Instant credit`;
+      document.getElementById("earnAdBtn").textContent = limitReached
+        ? `🛑 Daily Ad Limit (${dailyAdLimit}/${dailyAdLimit})`
+        : `📺 Watch Ad & Claim +${adReward} Coin`;
+      document.getElementById("earnAdBtn").disabled = limitReached;
+      document.getElementById("missionAdSub").textContent = `+${adReward} Coin • ${adCountToday}/${dailyAdLimit} today`;
       document.getElementById("missionRefSub").textContent = `+${referralBonus} Coins per friend`;
     }
 
@@ -798,6 +821,21 @@
         "<div style='min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:#05070e;color:#fff;font-family:sans-serif;'>" +
         `<div><h2 style='font-size:22px;margin-bottom:8px;color:${color};'>${title}</h2>` +
         `<p style='color:#94a3b8;font-size:14px;'>${message}</p></div></div>`;
+    }
+
+    function applyUserRecord(userData) {
+      if (userData.banned) {
+        showBlockedScreen("🚫 Access Restricted", "Your account has been disabled by Admin.", "#f43f5e");
+        return false;
+      }
+      coins = Number(userData.coins ?? coins ?? 0);
+      buildsCount = Number(userData.builds ?? 0);
+      const todayUtc = getTodayUtc();
+      adCountToday = userData.ad_date === todayUtc ? Number(userData.ad_count || 0) : 0;
+      lastAdTs = Number(userData.last_ad_ts || 0);
+      updateCoinUI();
+      updateEconomyUI();
+      return true;
     }
 
     async function loadLiveStudioConfig() {
@@ -814,6 +852,7 @@
           buildCost = Math.max(1, Number(cfg.economy.build_cost ?? 5));
           adReward = Math.max(0, Number(cfg.economy.ad_reward ?? 1));
           referralBonus = Math.max(0, Number(cfg.economy.referral_bonus ?? 2));
+          dailyAdLimit = Math.max(1, Number(cfg.economy.daily_ad_limit ?? 15));
           updateEconomyUI();
         }
 
@@ -821,16 +860,10 @@
 
         // 1. Primary path: /users/{uid}
         const userRes = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`);
-        let userData = await userRes.json();
+        const userData = await userRes.json();
 
         if (userData && typeof userData === "object") {
-          if (userData.banned) {
-            showBlockedScreen("🚫 Access Restricted", "Your account has been disabled by Admin.", "#f43f5e");
-            return;
-          }
-          coins = Number(userData.coins ?? coins ?? 0);
-          buildsCount = Number(userData.builds ?? 0);
-          updateCoinUI();
+          applyUserRecord(userData);
           return;
         }
 
@@ -844,14 +877,7 @@
         }
 
         if (legacy) {
-          if (legacy.banned) {
-            showBlockedScreen("🚫 Access Restricted", "Your account has been disabled by Admin.", "#f43f5e");
-            return;
-          }
-          coins = Number(legacy.coins ?? coins ?? 0);
-          buildsCount = Number(legacy.builds ?? 0);
-          updateCoinUI();
-
+          if (!applyUserRecord(legacy)) return;
           await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
@@ -869,7 +895,7 @@
       }
     }
 
-    async function saveCoinsToFirebase(newCoins) {
+    async function saveAdRewardToFirebase() {
       if (userId === "N/A") return;
       try {
         await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`, {
@@ -878,11 +904,14 @@
           body: JSON.stringify({
             id: userId,
             name: firstName,
-            coins: newCoins
+            coins,
+            ad_date: getTodayUtc(),
+            ad_count: adCountToday,
+            last_ad_ts: lastAdTs
           })
         });
       } catch (e) {
-        console.log("Firebase coin save failed:", e);
+        console.log("Firebase ad reward save failed:", e);
       }
     }
 
@@ -943,6 +972,17 @@
     });
 
     function watchRewardedAd() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (adCountToday >= dailyAdLimit) {
+        showToast(`🛑 Daily ad limit reached (${dailyAdLimit}/${dailyAdLimit})!`, true);
+        return;
+      }
+      if (lastAdTs && (nowSec - lastAdTs) < AD_COOLDOWN_SEC) {
+        const waitSec = AD_COOLDOWN_SEC - (nowSec - lastAdTs);
+        showToast(`⏳ Wait ${waitSec}s before next ad!`, true);
+        return;
+      }
+
       if (!AdController && window.Adsgram) {
         AdController = window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID });
       }
@@ -950,12 +990,16 @@
         showToast("Ad SDK not ready! Please try again.", true);
         return;
       }
+
       AdController.show()
         .then(async () => {
+          adCountToday += 1;
+          lastAdTs = Math.floor(Date.now() / 1000);
           coins += adReward;
           updateCoinUI();
-          await saveCoinsToFirebase(coins);
-          showToast(`✅ +${adReward} Coin added & saved!`);
+          updateEconomyUI();
+          await saveAdRewardToFirebase();
+          showToast(`✅ +${adReward} Coin (${adCountToday}/${dailyAdLimit} today)`);
         })
         .catch(() => {
           showToast("❌ Please watch the full ad to earn coins!", true);
